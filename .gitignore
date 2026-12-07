@@ -1,0 +1,27 @@
+# Compilación
+target/
+*.class
+*.jar
+!.mvn/wrapper/*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Secretos y configuración local
+.env
+application-local.yml
+application-local.properties
+
+# Datos y registros
+*.log
+logs/
+*.db
+
+# Sistema
+.DS_Store
+Thumbs.db

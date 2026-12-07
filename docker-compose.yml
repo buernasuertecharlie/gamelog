@@ -1,0 +1,45 @@
+# Desarrollo local:   docker compose up -d db
+# Todo en contenedores (requiere JWT_SECRET y RAWG_API_KEY en tu entorno o en .env):
+#                     docker compose --profile full up -d --build
+services:
+  db:
+    image: postgres:16
+    container_name: gamelog-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gamelog}
+      POSTGRES_USER: ${POSTGRES_USER:-gamelog}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gamelog_dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - gamelog_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    profiles: ["full"]
+    build: ./gamelog-api
+    container_name: gamelog-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-gamelog}
+      DB_USER: ${POSTGRES_USER:-gamelog}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-gamelog_dev}
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET (openssl rand -base64 48)}
+      GAMES_PROVIDER: ${GAMES_PROVIDER:-rawg}
+      RAWG_API_KEY: ${RAWG_API_KEY:-}
+      IGDB_CLIENT_ID: ${IGDB_CLIENT_ID:-}
+      IGDB_CLIENT_SECRET: ${IGDB_CLIENT_SECRET:-}
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  gamelog_data:
