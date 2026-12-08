@@ -1,4 +1,4 @@
--- Puntuación del 1 al 10 y/o texto. Una reseña por usuario y juego.
+-- Puntuación de 1 a 10 y/o texto. Una reseña por usuario y juego.
 
 CREATE TABLE reviews (
  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

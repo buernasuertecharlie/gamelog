@@ -2,7 +2,9 @@ spring:
   jpa:
     show-sql: false
 server:
+
   # Detrás de un proxy/HTTPS de la plataforma, respeta X-Forwarded-* (IP real del cliente).
+
   forward-headers-strategy: framework
   error:
     include-message: never

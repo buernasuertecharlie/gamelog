@@ -3,8 +3,10 @@ spring:
     show-sql: true
 app:
   jwt:
-    # Secreto SOLO para desarrollo local. Genera uno con: openssl rand -base64 48
-    secret: ${JWT_SECRET:PEGA_AQUI_TU_SECRETO_DE_DESARROLLO}
+
+    # recordar pegar secreto de desarrollo openssl rand -base64 48
+
+    secret: ${JWT_SECRET:pegar aqui secreto de desarrollo}
 logging:
   level:
     com.gamelog: DEBUG

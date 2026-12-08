@@ -9,14 +9,16 @@ CREATE TABLE users (
  CONSTRAINT ck_users_username CHECK (username ~ '^[A-Za-z0-9_.]{3,30}$')
 );
 
--- Unicidad sin distinguir mayúsculas: Ana y ana no pueden ser dos usuarios.
+-- Unicidad sin distinguir mayúsculas: no puede haber dos usuarios iguales cuya única diferencia sea
+-- mayúscula o minúscula(por ejemplo Ana y ana no pueden ser dos usuarios distintos).
+
 -- Se indexa upper(...) porque es lo que genera Spring Data en findBy...IgnoreCase /existsBy...IgnoreCase,
 -- de modo que estas mismas consultas usan el índice.
 
 CREATE UNIQUE INDEX uq_users_username ON users (upper(username));
 CREATE UNIQUE INDEX uq_users_email ON users (upper(email));
 
--- El avatar vive en su propia tabla para no cargar los bytes en cada consulta de usuarios.
+-- El avatar tiene su propia tabla para evitar cargar los bytes en cada consulta de usuarios.
 
 CREATE TABLE user_avatars (
  user_id BIGINT PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,

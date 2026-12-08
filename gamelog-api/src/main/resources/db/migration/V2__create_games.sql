@@ -1,4 +1,4 @@
--- Caché local de los juegos que llegan del proveedor externo (RAWG o IGDB).
+-- Caché local de los juegos que llegan del proveedor externo (RAWG o IGDB aún por ver cual utilizar).
 
 CREATE TABLE games (
  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

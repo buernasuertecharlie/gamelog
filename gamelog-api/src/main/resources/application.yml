@@ -2,7 +2,9 @@ spring:
   application:
     name: gamelog-api
   profiles:
+
     # Sin SPRING_PROFILES_ACTIVE se usa el perfil de desarrollo.
+
     default: dev
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/gamelog}
@@ -11,7 +13,9 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      # Flyway crea el esquema; Hibernate solo comprueba que las entidades encajan.
+
+      # Flyway crea el esquema; e Hibernate comprueba que las entidades encajan.
+
       ddl-auto: validate
   flyway:
     enabled: true
@@ -31,7 +35,9 @@ management:
       show-details: never
 app:
   jwt:
-    # Base64 de al menos 32 bytes. En producción SIEMPRE por variable de entorno.
+
+    # Base64 de al menos 32 bytes.
+
     secret: ${JWT_SECRET:}
     expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
   games:

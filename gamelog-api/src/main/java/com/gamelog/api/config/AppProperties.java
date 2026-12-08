@@ -3,6 +3,7 @@ package com.gamelog.api.config;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /** Propiedades propias de la aplicación (prefijo {@code app} en application.yml). */
+
 @ConfigurationProperties(prefix = "app")
 
 

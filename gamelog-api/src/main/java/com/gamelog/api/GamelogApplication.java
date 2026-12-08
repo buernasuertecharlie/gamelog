@@ -8,7 +8,9 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 @ConfigurationPropertiesScan
 
 public class GamelogApplication {
+
     public static void main(String[] args) {
+
         SpringApplication.run(GamelogApplication.class, args);
     }
 }
