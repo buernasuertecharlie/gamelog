@@ -1,0 +1,17 @@
+spring:
+  jpa:
+    show-sql: false
+server:
+  # Detrás de un proxy/HTTPS de la plataforma, respeta X-Forwarded-* (IP real del cliente).
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+logging:
+  level:
+    root: INFO
